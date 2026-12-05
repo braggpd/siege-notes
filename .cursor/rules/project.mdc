@@ -5,11 +5,14 @@ alwaysApply: true
 
 # Siege Notes
 
-Static React site in `web/`. Game notes live in `content/` and are imported at build time. No backend, no login, no API keys.
+Read `docs/CONTEXT.md` first. It is the source of truth for project state.
+
+Static React site in `web/`. Game notes live in `content/` and are imported at build time. No backend, no login, no API keys. Live site: https://siege-notes.rootandbranches.net
 
 ## Conventions
 
-- Keep `AGENTS.md`, `CLAUDE.md`, and this rule aligned when project facts change.
+- Every pull request updates `docs/CONTEXT.md` (decision log, backlog, and the Last updated line, including the pull request number). When a convention changes, update `AGENTS.md` and `CLAUDE.md` too. The label `no-context-update` is only for a trivial pull request.
+- Keep `AGENTS.md`, `CLAUDE.md`, and this rule aligned when project facts change. The full editing rules are in `AGENTS.md`. `CLAUDE.md` points at that file.
 - Every game note has status `official`, `observed`, or `tbd`, shown as a badge.
 - `official` cites a source id from `content/sources.md`. `observed` includes a date. `tbd` is a placeholder.
 - Where official pages disagree, show both wordings.
@@ -21,5 +24,5 @@ Static React site in `web/`. Game notes live in `content/` and are imported at b
 - Touch the game client or game files, scrape, or add official API OAuth.
 - Invent game facts, drop rates, or names.
 - Use Path of Exile or Grinding Gear Games logos, or make the site look official. Do not copy game images into the repo. Hotlink only, per `docs/IMAGES.md`.
-- Commit secrets, `.env` files, or AWS access keys.
+- Commit secrets, `.env` files, or AWS access keys. AWS stays in the personal account (`us-east-1`). Never use a work account.
 - Copy the Go API or Docker setup from mab-favorite-things.
