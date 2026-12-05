@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import FactList from '../components/FactList'
+import OfficialImage from '../components/OfficialImage'
 import PageHeader from '../components/PageHeader'
 import { content } from '../content/loadContent'
+import { officialImageById } from '../images'
 
 export default function CastlesPage() {
   const first = content.castles[0]
@@ -10,7 +12,9 @@ export default function CastlesPage() {
     first && last ? ` (${first.displayName} through ${last.displayName})` : ''
 
   return (
-    <div className="max-w-3xl">
+    <div>
+      <OfficialImage image={officialImageById('castles-spires')} />
+      <div className="mt-6 max-w-3xl">
       <PageHeader
         title="Castles"
         intro="The faction war is fought over castles on the Atlas. The two official pages do not use the same number, so both are shown."
@@ -31,6 +35,7 @@ export default function CastlesPage() {
           page.
         </p>
       </section>
+      </div>
     </div>
   )
 }

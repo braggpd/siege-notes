@@ -49,9 +49,13 @@ Where two official pages disagree, show both sentences. Do not average them. The
 
 Faction labels "Faction A", "Faction B", and "Faction C", and castle labels "Unnamed castle 1" through "Unnamed castle 100", are placeholders. They are not names from the game. When a real name is published, change that entry's text and status in the same edit as the test that locks the placeholder.
 
-The footer sentence is a constant in `web/src/site.ts`. Do not reword it:
+The footer uses two sentences from `web/src/site.ts`. Do not reword them:
 
 `This product isn't affiliated with or endorsed by Grinding Gear Games in any way.`
+
+`Siege Notes is an unofficial fan site, not affiliated with or endorsed by Grinding Gear Games. Path of Exile and related images are the property of Grinding Gear Games.`
+
+Pictures are hotlinked, never copied into the repo. The list and the rules are in `web/src/images.ts` and `docs/IMAGES.md`. Every picture needs alt text, the credit "Image: Grinding Gear Games", a source page, and a size. If you cannot confirm the URL returns an image from a Grinding Gear Games host, leave it out. Do not use Path of Exile logos.
 
 The first `## YYYY-MM-DD` heading in `content/changelog.md` is the "last updated" stamp. Put new dates at the top.
 
@@ -61,7 +65,7 @@ The first `## YYYY-MM-DD` heading in `content/changelog.md` is the "last updated
 - Scrape, datamine, or cite unofficial wikis as if they were official.
 - Invent names, numbers, drop rates, or crafting advice.
 - Add a backend, login, API key, analytics, or official API OAuth.
-- Use Grinding Gear Games logos, official art, or official-looking branding.
+- Use Path of Exile or Grinding Gear Games logos, or make the site look official. Do not copy game images into the repo or the S3 bucket. Hotlink only, and only after the URL is checked. See `docs/IMAGES.md`.
 - Commit secrets, `.env` files, or AWS access keys. The deploy role uses GitHub OIDC. The only GitHub secrets are `AWS_ROLE_ARN`, `S3_BUCKET`, and `CLOUDFRONT_DISTRIBUTION_ID`.
 - Copy the Go API, Docker, or container hosting from `braggpd/mab-favorite-things`.
 

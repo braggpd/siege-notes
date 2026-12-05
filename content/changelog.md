@@ -7,6 +7,10 @@
 
 # Changelog
 
+## 2026-12-05
+
+Hotlinked four pictures from the Path of Exile 2 full release page. They stay on Grinding Gear Games' servers. Each one is credited on the page, and the Sources page lists where it came from.
+
 ## 2026-12-04
 
 Seeded the notebook from the official pages on the Sources page. Unpublished names and numbers are marked TBD. Where two official pages disagree, both wordings are shown.

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { content } from '../content/loadContent'
-import { DISCLAIMER, PAGES, formatDate } from '../site'
+import { DISCLAIMER, IMAGE_DISCLAIMER, PAGES, formatDate } from '../site'
 
 interface Props {
   children: ReactNode
@@ -71,6 +71,7 @@ export default function Layout({ children }: Props) {
       <footer className="shrink-0 border-t border-ink-800 bg-ink-950 px-4 py-3 text-sm text-paper-300">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-1">
           <p>{DISCLAIMER}</p>
+          <p>{IMAGE_DISCLAIMER}</p>
           <p className="text-xs">
             Last updated <time dateTime={content.latestUpdate}>{formatDate(content.latestUpdate)}</time>
             {' · '}
