@@ -1,0 +1,873 @@
+{
+  "claims": [
+    {
+      "id": "castle-count-full-release",
+      "status": "official",
+      "title": "Full Release page",
+      "text": "The Full Release page says the faction war covers over 100 castles.",
+      "sources": [
+        "full-release"
+      ]
+    },
+    {
+      "id": "castle-count-press-release",
+      "status": "official",
+      "title": "Press release",
+      "text": "The press release says there are 100 castles on the Atlas.",
+      "sources": [
+        "press-release"
+      ]
+    },
+    {
+      "id": "castle-count-unresolved",
+      "status": "tbd",
+      "title": "Which number to track",
+      "text": "These two official pages do not use the same wording. Both are shown. The placeholder rows in this file stop at 100, which is the press-release number. Add rows if the count is higher than 100.",
+      "sources": [
+        "full-release",
+        "press-release"
+      ]
+    },
+    {
+      "id": "castle-rarity",
+      "status": "official",
+      "title": "Item rarity",
+      "text": "Faction-held castles give more item rarity.",
+      "sources": [
+        "full-release",
+        "press-release"
+      ]
+    },
+    {
+      "id": "castle-launch-points",
+      "status": "official",
+      "title": "Atlas launch points",
+      "text": "Faction-held castles can be used as Atlas launch points.",
+      "sources": [
+        "full-release",
+        "press-release"
+      ]
+    },
+    {
+      "id": "castle-hunting-grounds",
+      "status": "official",
+      "title": "Hunting Grounds",
+      "text": "The press release names special maps called Hunting Grounds.",
+      "sources": [
+        "press-release"
+      ]
+    },
+    {
+      "id": "castle-control-rules",
+      "status": "tbd",
+      "title": "Control and solo play",
+      "text": "Control-over-time rules, and solo or SSF rules, are not published.",
+      "sources": [
+        "full-release",
+        "press-release"
+      ]
+    }
+  ],
+  "castles": [
+    {
+      "id": "castle-001",
+      "displayName": "Unnamed castle 1",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-002",
+      "displayName": "Unnamed castle 2",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-003",
+      "displayName": "Unnamed castle 3",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-004",
+      "displayName": "Unnamed castle 4",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-005",
+      "displayName": "Unnamed castle 5",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-006",
+      "displayName": "Unnamed castle 6",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-007",
+      "displayName": "Unnamed castle 7",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-008",
+      "displayName": "Unnamed castle 8",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-009",
+      "displayName": "Unnamed castle 9",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-010",
+      "displayName": "Unnamed castle 10",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-011",
+      "displayName": "Unnamed castle 11",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-012",
+      "displayName": "Unnamed castle 12",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-013",
+      "displayName": "Unnamed castle 13",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-014",
+      "displayName": "Unnamed castle 14",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-015",
+      "displayName": "Unnamed castle 15",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-016",
+      "displayName": "Unnamed castle 16",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-017",
+      "displayName": "Unnamed castle 17",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-018",
+      "displayName": "Unnamed castle 18",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-019",
+      "displayName": "Unnamed castle 19",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-020",
+      "displayName": "Unnamed castle 20",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-021",
+      "displayName": "Unnamed castle 21",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-022",
+      "displayName": "Unnamed castle 22",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-023",
+      "displayName": "Unnamed castle 23",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-024",
+      "displayName": "Unnamed castle 24",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-025",
+      "displayName": "Unnamed castle 25",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-026",
+      "displayName": "Unnamed castle 26",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-027",
+      "displayName": "Unnamed castle 27",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-028",
+      "displayName": "Unnamed castle 28",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-029",
+      "displayName": "Unnamed castle 29",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-030",
+      "displayName": "Unnamed castle 30",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-031",
+      "displayName": "Unnamed castle 31",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-032",
+      "displayName": "Unnamed castle 32",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-033",
+      "displayName": "Unnamed castle 33",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-034",
+      "displayName": "Unnamed castle 34",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-035",
+      "displayName": "Unnamed castle 35",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-036",
+      "displayName": "Unnamed castle 36",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-037",
+      "displayName": "Unnamed castle 37",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-038",
+      "displayName": "Unnamed castle 38",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-039",
+      "displayName": "Unnamed castle 39",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-040",
+      "displayName": "Unnamed castle 40",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-041",
+      "displayName": "Unnamed castle 41",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-042",
+      "displayName": "Unnamed castle 42",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-043",
+      "displayName": "Unnamed castle 43",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-044",
+      "displayName": "Unnamed castle 44",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-045",
+      "displayName": "Unnamed castle 45",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-046",
+      "displayName": "Unnamed castle 46",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-047",
+      "displayName": "Unnamed castle 47",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-048",
+      "displayName": "Unnamed castle 48",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-049",
+      "displayName": "Unnamed castle 49",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-050",
+      "displayName": "Unnamed castle 50",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-051",
+      "displayName": "Unnamed castle 51",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-052",
+      "displayName": "Unnamed castle 52",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-053",
+      "displayName": "Unnamed castle 53",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-054",
+      "displayName": "Unnamed castle 54",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-055",
+      "displayName": "Unnamed castle 55",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-056",
+      "displayName": "Unnamed castle 56",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-057",
+      "displayName": "Unnamed castle 57",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-058",
+      "displayName": "Unnamed castle 58",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-059",
+      "displayName": "Unnamed castle 59",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-060",
+      "displayName": "Unnamed castle 60",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-061",
+      "displayName": "Unnamed castle 61",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-062",
+      "displayName": "Unnamed castle 62",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-063",
+      "displayName": "Unnamed castle 63",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-064",
+      "displayName": "Unnamed castle 64",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-065",
+      "displayName": "Unnamed castle 65",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-066",
+      "displayName": "Unnamed castle 66",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-067",
+      "displayName": "Unnamed castle 67",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-068",
+      "displayName": "Unnamed castle 68",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-069",
+      "displayName": "Unnamed castle 69",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-070",
+      "displayName": "Unnamed castle 70",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-071",
+      "displayName": "Unnamed castle 71",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-072",
+      "displayName": "Unnamed castle 72",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-073",
+      "displayName": "Unnamed castle 73",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-074",
+      "displayName": "Unnamed castle 74",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-075",
+      "displayName": "Unnamed castle 75",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-076",
+      "displayName": "Unnamed castle 76",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-077",
+      "displayName": "Unnamed castle 77",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-078",
+      "displayName": "Unnamed castle 78",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-079",
+      "displayName": "Unnamed castle 79",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-080",
+      "displayName": "Unnamed castle 80",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-081",
+      "displayName": "Unnamed castle 81",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-082",
+      "displayName": "Unnamed castle 82",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-083",
+      "displayName": "Unnamed castle 83",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-084",
+      "displayName": "Unnamed castle 84",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-085",
+      "displayName": "Unnamed castle 85",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-086",
+      "displayName": "Unnamed castle 86",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-087",
+      "displayName": "Unnamed castle 87",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-088",
+      "displayName": "Unnamed castle 88",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-089",
+      "displayName": "Unnamed castle 89",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-090",
+      "displayName": "Unnamed castle 90",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-091",
+      "displayName": "Unnamed castle 91",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-092",
+      "displayName": "Unnamed castle 92",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-093",
+      "displayName": "Unnamed castle 93",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-094",
+      "displayName": "Unnamed castle 94",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-095",
+      "displayName": "Unnamed castle 95",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-096",
+      "displayName": "Unnamed castle 96",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-097",
+      "displayName": "Unnamed castle 97",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-098",
+      "displayName": "Unnamed castle 98",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-099",
+      "displayName": "Unnamed castle 99",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    },
+    {
+      "id": "castle-100",
+      "displayName": "Unnamed castle 100",
+      "region": null,
+      "notes": "Placeholder row. The official name and region are not published.",
+      "sources": [],
+      "status": "tbd"
+    }
+  ]
+}

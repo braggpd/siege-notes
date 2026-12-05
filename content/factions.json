@@ -1,0 +1,116 @@
+{
+  "shared": [
+    {
+      "id": "three-factions",
+      "status": "official",
+      "text": "You choose one of three factions. Each faction has its own fortress style and its own troops.",
+      "sources": ["full-release", "press-release"]
+    },
+    {
+      "id": "buildings-shared",
+      "status": "official",
+      "text": "Each faction has over 20 buildings and upgrades. The examples named on the official pages are barracks, taverns, archery ranges, and cultist housing. Those pages do not say which faction gets which building.",
+      "sources": ["full-release", "press-release"]
+    },
+    {
+      "id": "faction-names-unknown",
+      "status": "tbd",
+      "title": "Names",
+      "text": "Official pages do not name the three factions. Faction A, Faction B, and Faction C are labels on this site so the columns have something to point at. They are not game names.",
+      "sources": ["full-release", "press-release"]
+    },
+    {
+      "id": "switching-rules",
+      "status": "tbd",
+      "title": "Switching",
+      "text": "Rules for switching factions are not published.",
+      "sources": ["full-release", "press-release"]
+    }
+  ],
+  "factions": [
+    {
+      "id": "faction-a",
+      "status": "tbd",
+      "name": "Faction A",
+      "rows": [
+        {
+          "id": "faction-a-fortress",
+          "title": "Fortress style",
+          "status": "tbd",
+          "text": "Not named.",
+          "sources": ["full-release"]
+        },
+        {
+          "id": "faction-a-troops",
+          "title": "Troops",
+          "status": "tbd",
+          "text": "Not published.",
+          "sources": ["full-release"]
+        },
+        {
+          "id": "faction-a-buildings",
+          "title": "Buildings for this faction",
+          "status": "tbd",
+          "text": "Not specified.",
+          "sources": ["full-release"]
+        }
+      ]
+    },
+    {
+      "id": "faction-b",
+      "status": "tbd",
+      "name": "Faction B",
+      "rows": [
+        {
+          "id": "faction-b-fortress",
+          "title": "Fortress style",
+          "status": "tbd",
+          "text": "Not named.",
+          "sources": ["full-release"]
+        },
+        {
+          "id": "faction-b-troops",
+          "title": "Troops",
+          "status": "tbd",
+          "text": "Not published.",
+          "sources": ["full-release"]
+        },
+        {
+          "id": "faction-b-buildings",
+          "title": "Buildings for this faction",
+          "status": "tbd",
+          "text": "Not specified.",
+          "sources": ["full-release"]
+        }
+      ]
+    },
+    {
+      "id": "faction-c",
+      "status": "tbd",
+      "name": "Faction C",
+      "rows": [
+        {
+          "id": "faction-c-fortress",
+          "title": "Fortress style",
+          "status": "tbd",
+          "text": "Not named.",
+          "sources": ["full-release"]
+        },
+        {
+          "id": "faction-c-troops",
+          "title": "Troops",
+          "status": "tbd",
+          "text": "Not published.",
+          "sources": ["full-release"]
+        },
+        {
+          "id": "faction-c-buildings",
+          "title": "Buildings for this faction",
+          "status": "tbd",
+          "text": "Not specified.",
+          "sources": ["full-release"]
+        }
+      ]
+    }
+  ]
+}
