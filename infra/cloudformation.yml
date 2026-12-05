@@ -3,7 +3,7 @@ Description: >
   Private S3 bucket and CloudFront site for Siege Notes, plus a GitHub
   Actions role that can publish only the main branch of braggpd/siege-notes.
 
-# Friendly names for the one question the console asks.
+# Friendly names for the questions the console asks.
 Metadata:
   AWS::CloudFormation::Interface:
     ParameterGroups:
@@ -11,9 +11,35 @@ Metadata:
           default: GitHub login provider
         Parameters:
           - ExistingGitHubOidcProviderArn
+      - Label:
+          default: Custom domain (optional)
+        Parameters:
+          - DomainName
+          - HostedZoneId
+          - CertificateArn
     ParameterLabels:
       ExistingGitHubOidcProviderArn:
         default: Existing GitHub OIDC provider ARN
+      DomainName:
+        default: Domain name
+      HostedZoneId:
+        default: Route 53 hosted zone ID
+      CertificateArn:
+        default: Existing certificate ARN
+
+# If a domain is typed, it needs either the hosted zone (this stack creates
+# the certificate and the DNS record) or a certificate that already exists
+# in us-east-1 (you add the DNS record yourself).
+Rules:
+  DomainNeedsZoneOrCert:
+    RuleCondition: !Not [!Equals [!Ref DomainName, ""]]
+    Assertions:
+      - Assert: !Or
+          - !Not [!Equals [!Ref HostedZoneId, ""]]
+          - !Not [!Equals [!Ref CertificateArn, ""]]
+        AssertDescription: >
+          When Domain name is set, also set the Route 53 hosted zone ID,
+          or paste a certificate ARN from US East (N. Virginia).
 
 Parameters:
   # An AWS account can only have one IAM provider for this GitHub URL.
@@ -30,8 +56,52 @@ Parameters:
       Leave blank to create the GitHub OIDC provider. If this account
       already has one, paste its ARN from IAM, Identity providers.
 
+  # Leave blank to keep the CloudFront address (dxxxx.cloudfront.net).
+  # The family sites use a short name under rootandbranches.net.
+  # The one for this project is siege-notes.rootandbranches.net.
+  # There is no www name. The hub site is the only one that also answers www.
+  DomainName:
+    Type: String
+    Default: ""
+    AllowedPattern: '^$|^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$'
+    ConstraintDescription: Leave blank, or type a hostname such as siege-notes.rootandbranches.net.
+    Description: >
+      Optional. Suggested value siege-notes.rootandbranches.net.
+      Leave blank to keep serving only the CloudFront address.
+
+  # The zone is not created here. It is the zone Route 53 already has
+  # for rootandbranches.net, in the same account as this stack.
+  HostedZoneId:
+    Type: String
+    Default: ""
+    AllowedPattern: '^$|^Z[A-Z0-9]+$'
+    ConstraintDescription: Leave blank, or paste a Route 53 hosted zone ID (it starts with Z).
+    Description: >
+      Optional. Route 53 hosted zone ID for rootandbranches.net, if that
+      zone is in this same account. The stack then creates the certificate,
+      proves it with DNS, and points the name at CloudFront. Leave blank
+      if DNS is managed somewhere else.
+
+  # CloudFront only accepts a certificate that lives in us-east-1.
+  CertificateArn:
+    Type: String
+    Default: ""
+    AllowedPattern: '^$|^arn:aws:acm:us-east-1:[0-9]{12}:certificate/[a-f0-9-]+$'
+    ConstraintDescription: Leave blank, or paste an ACM certificate ARN from us-east-1.
+    Description: >
+      Optional. An existing ACM certificate in US East (N. Virginia) for
+      the domain name. Leave blank when Hosted zone ID is set, so this
+      stack creates the certificate. Paste one when DNS is not in this account.
+
 Conditions:
   CreateGitHubOidcProvider: !Equals [!Ref ExistingGitHubOidcProviderArn, ""]
+  UseCustomDomain: !Not [!Equals [!Ref DomainName, ""]]
+  CreateCertificate: !And
+    - !Condition UseCustomDomain
+    - !Equals [!Ref CertificateArn, ""]
+  CreateDnsRecords: !And
+    - !Condition UseCustomDomain
+    - !Not [!Equals [!Ref HostedZoneId, ""]]
 
 Resources:
   GitHubOidcProvider:
@@ -107,8 +177,32 @@ Resources:
           QueryStringsConfig:
             QueryStringBehavior: none
 
+  # Created only when a domain is set and no certificate ARN was pasted.
+  # DomainValidationOptions writes the proof record into the hosted zone.
+  # The certificate is in this stack's region, which must be us-east-1.
+  SiteCertificate:
+    Type: AWS::CertificateManager::Certificate
+    Condition: CreateCertificate
+    Properties:
+      DomainName: !Ref DomainName
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - DomainName: !Ref DomainName
+          HostedZoneId: !Ref HostedZoneId
+      Tags:
+        - Key: Project
+          Value: siege-notes
+
   SiteDistribution:
     Type: AWS::CloudFront::Distribution
+    Metadata:
+      cfn-lint:
+        config:
+          ignore_checks:
+            # CertificateArn is an optional string so the stack works with
+            # no domain. cfn-lint cannot see that the custom-domain branch
+            # only runs when the value matches an ACM ARN.
+            - W1030
     Properties:
       DistributionConfig:
         Enabled: true
@@ -116,6 +210,10 @@ Resources:
         DefaultRootObject: index.html
         HttpVersion: http2
         IPV6Enabled: true
+        Aliases: !If
+          - UseCustomDomain
+          - - !Ref DomainName
+          - !Ref AWS::NoValue
         # Cheaper CloudFront edge set (North America and Europe).
         PriceClass: PriceClass_100
         Origins:
@@ -148,11 +246,45 @@ Resources:
             ResponseCode: 200
             ResponsePagePath: /index.html
             ErrorCachingMinTTL: 0
-        ViewerCertificate:
-          CloudFrontDefaultCertificate: true
+        ViewerCertificate: !If
+          - UseCustomDomain
+          - AcmCertificateArn: !If
+              - CreateCertificate
+              - !Ref SiteCertificate
+              - !Ref CertificateArn
+            SslSupportMethod: sni-only
+            MinimumProtocolVersion: TLSv1.2_2021
+          - CloudFrontDefaultCertificate: true
       Tags:
         - Key: Project
           Value: siege-notes
+
+    # CloudFront's hosted zone ID is the same for every distribution.
+  # A and AAAA are alias records, the same shape the family hub uses.
+  # There is no www name and no redirect.
+  SiteAliasA:
+    Type: AWS::Route53::RecordSet
+    Condition: CreateDnsRecords
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref DomainName
+      Type: A
+      AliasTarget:
+        DNSName: !GetAtt SiteDistribution.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2
+        EvaluateTargetHealth: false
+
+  SiteAliasAAAA:
+    Type: AWS::Route53::RecordSet
+    Condition: CreateDnsRecords
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref DomainName
+      Type: AAAA
+      AliasTarget:
+        DNSName: !GetAtt SiteDistribution.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2
+        EvaluateTargetHealth: false
 
   SiteBucketPolicy:
     Type: AWS::S3::BucketPolicy
@@ -234,5 +366,11 @@ Outputs:
     Description: Paste into the GitHub secret CLOUDFRONT_DISTRIBUTION_ID.
     Value: !Ref SiteDistribution
   SiteUrl:
-    Description: Public URL after the first successful deploy from main.
-    Value: !Sub https://${SiteDistribution.DomainName}
+    Description: Public URL. The custom name when Domain name is set, otherwise the CloudFront address.
+    Value: !If
+      - UseCustomDomain
+      - !Sub https://${DomainName}
+      - !Sub https://${SiteDistribution.DomainName}
+  CloudFrontDomainName:
+    Description: CloudFront hostname. Use this as the DNS target when the record is added by hand.
+    Value: !GetAtt SiteDistribution.DomainName

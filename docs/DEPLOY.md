@@ -129,7 +129,7 @@ If it says `AWS_ROLE_ARN is not set`, the secret is missing or the name does not
 
 - No AWS access key in GitHub.
 - No public S3 bucket.
-- No custom domain. `SiteUrl` is enough for now.
+- A custom domain is optional. Leave the domain boxes blank and `SiteUrl` stays the CloudFront address.
 - No change to the game client.
 
 ## Updating the stack
@@ -144,6 +144,49 @@ When a later change edits `infra/cloudformation.yml`, update the stack that is a
 6. Choose **Next** until you reach the review page. Check the box that says CloudFormation might update IAM resources.
 7. Choose **Submit** and wait until the status is **UPDATE_COMPLETE**.
 8. In GitHub, open **Actions** → **Deploy** → **Run workflow** on `main`.
+
+## Custom domain
+
+The family hub serves each project on its own name under `rootandbranches.net`. The name for this site is `siege-notes.rootandbranches.net`. There is no `www` name and no redirect. The hub landing page is the only site that also answers `www`.
+
+Do this in the **personal** AWS account, in **US East (N. Virginia)**. The certificate CloudFront uses has to be in that region. Do not create a second stack. Update the stack named `siege-notes`.
+
+Leave **Existing GitHub OIDC provider ARN** as it already is.
+
+### If Route 53 for rootandbranches.net is in this same account
+
+1. Open **Route 53** → **Hosted zones** → `rootandbranches.net`. Copy the **Hosted zone ID** (it starts with `Z`).
+2. Update the stack (see **Updating the stack** above). On the parameters page type:
+
+| Parameter | Value |
+| --- | --- |
+| Domain name | `siege-notes.rootandbranches.net` |
+| Route 53 hosted zone ID | the ID you copied |
+| Existing certificate ARN | leave blank |
+
+3. Submit and wait for **UPDATE_COMPLETE**. The stack requests the certificate, adds the DNS proof record, and points the name at CloudFront. That often takes several minutes.
+4. Open the **SiteUrl** output. It should be `https://siege-notes.rootandbranches.net`. You do not change the three GitHub secrets. The bucket and the distribution are the same.
+
+### If DNS is not in this account
+
+Do not paste a hosted zone ID from another account. This stack can only write DNS in its own account.
+
+1. In this account, open **Certificate Manager** and switch the region to **US East (N. Virginia)**.
+2. Request a public certificate for `siege-notes.rootandbranches.net`. Choose DNS validation.
+3. Certificate Manager shows a CNAME name and value. Add that CNAME at the service that hosts DNS for `rootandbranches.net`. Wait until the certificate says **Issued**. Copy its ARN.
+4. Update the stack. Type:
+
+| Parameter | Value |
+| --- | --- |
+| Domain name | `siege-notes.rootandbranches.net` |
+| Route 53 hosted zone ID | leave blank |
+| Existing certificate ARN | the ARN you copied |
+
+5. After **UPDATE_COMPLETE**, open **Outputs** and copy **CloudFrontDomainName** (it looks like `d111111abcdef8.cloudfront.net`).
+6. At the DNS host, add a CNAME: name `siege-notes` (or `siege-notes.rootandbranches.net`, if the host wants the full name), value the CloudFront hostname. Do not turn the S3 bucket public.
+7. When the CNAME has spread, open `https://siege-notes.rootandbranches.net`.
+
+Leave all three domain boxes blank if you want to keep using only the CloudFront address.
 
 ## Troubleshooting: not authorized to assume the role
 
