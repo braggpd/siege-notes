@@ -59,8 +59,14 @@ describe('seeded content', () => {
     expect(statusErrors(content.entries)).toEqual([])
   })
 
-  it('does not invent observed notes before launch', () => {
-    expect(content.entries.filter((item) => item.status === 'observed')).toEqual([])
+  it('does not invent observed game facts before launch', () => {
+    const gameNotes = content.entries.filter(
+      (item) => item.status === 'observed' && !item.id.startsWith('streamer-'),
+    )
+    expect(gameNotes).toEqual([])
+    const channelNotes = content.entries.filter((item) => item.id.startsWith('streamer-') && item.status === 'observed')
+    expect(channelNotes.length).toBeGreaterThan(0)
+    expect(channelNotes.every((item) => item.observedOn === '2026-12-05')).toBe(true)
   })
 
   it('keeps three unnamed factions', () => {
@@ -114,6 +120,20 @@ describe('seeded content', () => {
     ])
     for (const source of content.sources) {
       expect(source.url.startsWith('https://')).toBe(true)
+    }
+  })
+
+  it('ships checked channel links and leaves tool profiles empty', () => {
+    // Fill poeNinja or solvedExile only after a public URL is checked, then update this test.
+    const official = content.streamers.find((streamer) => streamer.id === 'official-channel')
+    expect(official?.status).toBe('official')
+    expect(official?.youtube).toBe('https://www.youtube.com/@playpathofexile')
+    expect(content.streamers.length).toBeGreaterThanOrEqual(8)
+    for (const streamer of content.streamers) {
+      expect(streamer.poeNinja).toBeNull()
+      expect(streamer.solvedExile).toBeNull()
+      if (streamer.youtube) expect(streamer.youtube.startsWith('https://')).toBe(true)
+      if (streamer.twitch) expect(streamer.twitch.startsWith('https://www.twitch.tv/')).toBe(true)
     }
   })
 

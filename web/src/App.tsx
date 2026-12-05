@@ -7,8 +7,10 @@ import FactionsPage from './pages/FactionsPage'
 import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
 import ReforgingPage from './pages/ReforgingPage'
+import FollowingPage from './pages/FollowingPage'
 import SiegesPage from './pages/SiegesPage'
 import SourcesPage from './pages/SourcesPage'
+import StreamersPage from './pages/StreamersPage'
 
 // Routes match the page list in site.ts. Add a page in both places.
 export default function App() {
@@ -21,6 +23,8 @@ export default function App() {
         <Route path="/reforging" element={<ReforgingPage />} />
         <Route path="/commanders" element={<CommandersPage />} />
         <Route path="/sieges" element={<SiegesPage />} />
+        <Route path="/streamers" element={<StreamersPage />} />
+        <Route path="/following" element={<FollowingPage />} />
         <Route path="/sources" element={<SourcesPage />} />
         <Route path="/changelog" element={<ChangelogPage />} />
         <Route path="*" element={<NotFoundPage />} />

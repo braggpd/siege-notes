@@ -9,6 +9,8 @@
 
 ## 2026-12-05
 
+Added a streamer index and a follow list that stays in this browser. poe.ninja and Solved Exile links stay empty until a public URL is checked.
+
 Hotlinked four pictures from the Path of Exile 2 full release page. They stay on Grinding Gear Games' servers. Each one is credited on the page, and the Sources page lists where it came from.
 
 ## 2026-12-04
