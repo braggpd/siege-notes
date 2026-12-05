@@ -132,6 +132,29 @@ If it says `AWS_ROLE_ARN is not set`, the secret is missing or the name does not
 - No custom domain. `SiteUrl` is enough for now.
 - No change to the game client.
 
+## Updating the stack
+
+When a later change edits `infra/cloudformation.yml`, update the stack that is already running. Do not create a second stack, and do not change the role name. The role stays `siege-notes-github-main-deploy`, so the `AWS_ROLE_ARN` secret stays valid.
+
+1. Merge the pull request so the new template is on `main`. Download `infra/cloudformation.yml` from that branch, or use the copy in a local clone.
+2. In CloudFormation, open the stack named `siege-notes`.
+3. Choose **Update**.
+4. Choose **Replace current template**, then **Upload a template file**, and choose the new `infra/cloudformation.yml`.
+5. On the next page, leave the parameters as they are. If you pasted a GitHub provider ARN the first time, it should still be there.
+6. Choose **Next** until you reach the review page. Check the box that says CloudFormation might update IAM resources.
+7. Choose **Submit** and wait until the status is **UPDATE_COMPLETE**.
+8. In GitHub, open **Actions** → **Deploy** → **Run workflow** on `main`.
+
+## Troubleshooting: not authorized to assume the role
+
+If the deploy log says `Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity`, GitHub's token subject does not match the role.
+
+This repository uses GitHub's immutable subject claims. A workflow on `main` presents this subject:
+
+`repo:braggpd@13009202/siege-notes@1484127612:ref:refs/heads/main`
+
+The numbers are the GitHub owner id and the repository id. They stay the same if the account or the repo is renamed. The older name-only subject (`repo:braggpd/siege-notes:ref:refs/heads/main`) does not match. Update the stack with the template from `main`, using the steps above, then run Deploy again. Leave the trust rule as an exact match for `main`. Do not replace it with a wildcard.
+
 ## If you delete the stack later
 
 Deleting the CloudFormation stack removes the CloudFront distribution and the IAM role. The bucket is kept, because a bucket with files in it would make the delete fail. To remove the bucket too, empty it in the S3 console and delete it there.
