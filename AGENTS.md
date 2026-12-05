@@ -67,4 +67,4 @@ The first `## YYYY-MM-DD` heading in `content/changelog.md` is the "last updated
 
 ## Deploy
 
-Pushing `web/**` or `content/**` to `main` runs `.github/workflows/deploy.yml`. Pull requests run the test and build only. If `AWS_ROLE_ARN` is not set, the AWS upload steps are skipped and the workflow stays green. The IAM role trusts only `repo:braggpd/siege-notes:ref:refs/heads/main`.
+Pushing `web/**` or `content/**` to `main` runs `.github/workflows/deploy.yml`. Pull requests run the test and build only. If `AWS_ROLE_ARN` is not set, the AWS upload steps are skipped and the workflow stays green. The IAM role trusts only the immutable subject `repo:braggpd@13009202/siege-notes@1484127612:ref:refs/heads/main`.

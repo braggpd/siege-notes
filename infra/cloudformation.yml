@@ -189,8 +189,12 @@ Resources:
             Condition:
               StringEquals:
                 "token.actions.githubusercontent.com:aud": sts.amazonaws.com
-                # Only a workflow on this repo's main branch can assume the role.
-                "token.actions.githubusercontent.com:sub": repo:braggpd/siege-notes:ref:refs/heads/main
+                # This repo uses GitHub's immutable OIDC subject claims.
+                # The subject includes the owner id (13009202) and the repo
+                # id (1484127612), so it still matches if the GitHub user
+                # or the repository is renamed. Only workflows on main match.
+                # Do not widen this to a StringLike wildcard.
+                "token.actions.githubusercontent.com:sub": repo:braggpd@13009202/siege-notes@1484127612:ref:refs/heads/main
       Policies:
         - PolicyName: siege-notes-sync-and-invalidate
           PolicyDocument:
