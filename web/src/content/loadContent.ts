@@ -1,11 +1,13 @@
 import factionsFile from '../../../content/factions.json'
 import castlesFile from '../../../content/castles.json'
+import streamersFile from '../../../content/streamers.json'
 import reforgingMd from '../../../content/reforging.md?raw'
 import commandersMd from '../../../content/commanders.md?raw'
 import siegesMd from '../../../content/sieges.md?raw'
 import sourcesMd from '../../../content/sources.md?raw'
 import changelogMd from '../../../content/changelog.md?raw'
 import { parseChangelog, parseFacts } from './parseMarkdown'
+import { readStreamers, streamerStatusEntries } from './readStreamers'
 import { sourceErrors, statusErrors } from './status'
 import type {
   Castle,
@@ -120,6 +122,7 @@ function assemble(): SiteContent {
   const commanders = parseFacts(commandersMd, 'commanders.md')
   const sieges = parseFacts(siegesMd, 'sieges.md')
   const sourceFacts = parseFacts(sourcesMd, 'sources.md')
+  const streamers = readStreamers(streamersFile)
   const changelog = parseChangelog(changelogMd)
 
   const sources: SourceLink[] = sourceFacts.map((fact) => {
@@ -166,6 +169,7 @@ function assemble(): SiteContent {
     ...commanders.map(toEntry),
     ...sieges.map(toEntry),
     ...sourceFacts.map(toEntry),
+    ...streamerStatusEntries(streamers),
   ]
 
   const errors = [
@@ -187,6 +191,7 @@ function assemble(): SiteContent {
     reforging,
     commanders,
     sieges,
+    streamers,
     sources,
     sourcesById,
     changelog,

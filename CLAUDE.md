@@ -59,6 +59,8 @@ Pictures are hotlinked, never copied into the repo. The list and the rules are i
 
 The first `## YYYY-MM-DD` heading in `content/changelog.md` is the "last updated" stamp. Put new dates at the top.
 
+Streamer rows live in `content/streamers.json`. A missing YouTube, Twitch, poe.ninja, or Solved Exile link is `null` and the page shows TBD. Do not invent those URLs. Follows stay in `localStorage` (`siege-notes.follows.v1`) behind `web/src/follow/storage.ts`. Platform links are Twitch or YouTube. poe.ninja links stay on poe.ninja. Solved Exile links stay on solvedexile.com or app.solvedexile.com. Render visitor text as text. Do not use `dangerouslySetInnerHTML`.
+
 ## Do not
 
 - Read, patch, automate, or overlay the game client or game files.

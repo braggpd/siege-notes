@@ -38,6 +38,30 @@ export interface ChangelogEntry {
   text: string
 }
 
+// A hand-curated channel. Null links are TBD, not guessed URLs.
+// character is empty until a league character is checked and filled in.
+export interface StreamerCharacterSlot {
+  account: string | null
+  name: string | null
+  league: string | null
+}
+
+export interface CuratedStreamer {
+  id: string
+  name: string
+  status: Status
+  observedOn?: string
+  lastVerified: string
+  notes: string
+  playstyleStatus: Status
+  playstyle: string
+  youtube: string | null
+  twitch: string | null
+  poeNinja: string | null
+  solvedExile: string | null
+  character: StreamerCharacterSlot
+}
+
 export interface SourceLink {
   id: string
   label: string
@@ -54,6 +78,7 @@ export interface SiteContent {
   reforging: Fact[]
   commanders: Fact[]
   sieges: Fact[]
+  streamers: CuratedStreamer[]
   sources: SourceLink[]
   sourcesById: Record<string, SourceLink>
   changelog: ChangelogEntry[]

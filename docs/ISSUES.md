@@ -59,3 +59,14 @@ Acceptance: a content-only PR that appends a changelog entry updates the stamp a
 Before the public URL is shared: set title and description that do not sound official; add a 404 that returns to Home; confirm the disclaimer wording and placement; confirm there are no GGG logos or copied official assets; confirm `base` href and internal links work on GitHub Pages; add a simple markdown issue template that reminds agents about TBD labeling and the "do not touch the game client" rule.
 
 Acceptance: Patrick can open the production URL signed out, click every nav item, and see the disclaimer. A made-up path shows the 404. README explains how to run locally (`npm run dev` in the web root) and how deploy works.
+
+---
+
+## Later: streamer follows
+
+The index and the in-browser follow list are scaffolding. Still later:
+
+- Share a follow list with a link, instead of only a JSON file.
+- Show who is live. That needs the Twitch API and a backend. This static site does not call it.
+- After December 11, add a checked poe.ninja character URL per person. The path is `https://poe.ninja/poe2/profile/{account}/{league}/character/{character}`. Do not guess it.
+- Solved Exile profile pages are `https://app.solvedexile.com/u/{name}` and build shares are `https://app.solvedexile.com/u/{name}/{build}`. Add one only after the page is confirmed. Do not call a Solved Exile API or copy builds onto this site.

@@ -27,6 +27,12 @@ const areas = [
     text: 'Atlas commanders, campaign battles, and the faction war.',
     also: { label: 'Sieges', to: '/sieges' },
   },
+  {
+    title: 'Streamers',
+    to: '/streamers',
+    text: 'Checked channels, plus a follow list saved in this browser.',
+    also: { label: 'Following', to: '/following' },
+  },
 ]
 
 function facts(...ids: string[]) {

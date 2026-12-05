@@ -39,6 +39,14 @@ Sources: [Full Release page](https://pathofexile2.com/fullrelease); [ExileCon 20
 
 Every page has a "last updated" stamp and the required disclaimer.
 
+## Streamers and follows
+
+A curated index at `/streamers`, plus a follow list at `/following` saved in `localStorage` only. Visitors can follow an index row or add their own streamer or character. Links leave the site. poe.ninja and Solved Exile are not scraped and their APIs are not called.
+
+A poe.ninja character page is `https://poe.ninja/poe2/profile/{account}/{league}/character/{character}`. Solved Exile has public pages at `https://app.solvedexile.com/u/{name}` and build shares at `https://app.solvedexile.com/u/{name}/{build}`.
+
+Later ideas: a shareable follow list in the URL, live or online status through the Twitch API (that needs a backend), and filling poe.ninja character links once the 1.0 league is live and a public character URL has been checked.
+
 ## Post-launch backlog
 
 Glossary and a "what changed this patch" log. Links to trusted tools (Path of Building 2, trade overlays, filters), not copies. Richer castle data recorded by hand. Export/import of the local tracker. Optional "first week" path. Still no live war map and no game-client tooling.
@@ -56,6 +64,7 @@ Agents and Patrick edit data files, not hardcoded UI strings.
 | `content/sieges.md` | Campaign missions and endgame sieges |
 | `content/changelog.md` | Dated site and patch notes |
 | `content/sources.md` | Official citations |
+| `content/streamers.json` | Curated channels: name, YouTube, Twitch, optional poe.ninja and Solved Exile links, notes, playstyle, last verified date, status. Empty links are TBD. `character` can hold an account, name, and league later. |
 
 Observed facts need a date and must look different from official text.
 
