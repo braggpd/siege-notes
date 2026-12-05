@@ -1,0 +1,70 @@
+# Siege Notes
+
+Fan-made static site for the Path of Exile 2 league start. Patrick reviews the words. Agents edit code and content files. Keep this file and `AGENTS.md` in sync. The short form used by Cursor is `.cursor/rules/project.mdc`.
+
+## What this is
+
+A notebook to keep open on a second screen: factions, castles, reforging, commanders, and sieges. It is a website only. It does not log in, call an API, or talk to the game.
+
+## Stack
+
+- React 18, TypeScript, Vite 6, Tailwind 3, React Router 6, in `web/`
+- Vitest for unit tests
+- Content files in `content/`, imported at build time. No CMS and no server.
+- Hosting: private S3 bucket plus CloudFront. See `docs/DEPLOY.md`.
+- `npm run build` is `tsc && vite build`. TypeScript has to compile before a merge.
+
+Run commands from `web/`:
+
+```bash
+npm install
+npm test
+npm run dev
+npm run build
+```
+
+## Content rules
+
+Edit the files in `content/`. Do not paste game facts into React components. A rebuild picks up the file change.
+
+Every game note has a status:
+
+- `official` — an official Grinding Gear Games page says it. Cite a source id.
+- `observed` — Patrick (or a player) saw it in game. Include a date, `observed=YYYY-MM-DD` or `observedOn`. It must look different from official text. The badge does that.
+- `tbd` — not published. A placeholder. Never a guess dressed up as a fact.
+
+JSON notes use `"status": "official" | "observed" | "tbd"`.
+
+Markdown notes use blocks:
+
+```markdown
+:::official id=example title="Short title" sources=full-release,press-release
+The sentence players should read.
+:::
+```
+
+Put the status word immediately after `:::`. Quote titles that contain spaces. Source ids are defined in `content/sources.md` with a `url: https://...` line. `npm test` fails if a status is missing, an observed note has no date, or a source id is unknown.
+
+Where two official pages disagree, show both sentences. Do not average them. The castle counts ("over 100" and "100") and the mission counts ("over 20" missions and "23" battles) are the current examples.
+
+Faction labels "Faction A", "Faction B", and "Faction C", and castle labels "Unnamed castle 1" through "Unnamed castle 100", are placeholders. They are not names from the game. When a real name is published, change that entry's text and status in the same edit as the test that locks the placeholder.
+
+The footer sentence is a constant in `web/src/site.ts`. Do not reword it:
+
+`This product isn't affiliated with or endorsed by Grinding Gear Games in any way.`
+
+The first `## YYYY-MM-DD` heading in `content/changelog.md` is the "last updated" stamp. Put new dates at the top.
+
+## Do not
+
+- Read, patch, automate, or overlay the game client or game files.
+- Scrape, datamine, or cite unofficial wikis as if they were official.
+- Invent names, numbers, drop rates, or crafting advice.
+- Add a backend, login, API key, analytics, or official API OAuth.
+- Use Grinding Gear Games logos, official art, or official-looking branding.
+- Commit secrets, `.env` files, or AWS access keys. The deploy role uses GitHub OIDC. The only GitHub secrets are `AWS_ROLE_ARN`, `S3_BUCKET`, and `CLOUDFRONT_DISTRIBUTION_ID`.
+- Copy the Go API, Docker, or container hosting from `braggpd/mab-favorite-things`.
+
+## Deploy
+
+Pushing `web/**` or `content/**` to `main` runs `.github/workflows/deploy.yml`. Pull requests run the test and build only. If `AWS_ROLE_ARN` is not set, the AWS upload steps are skipped and the workflow stays green. The IAM role trusts only `repo:braggpd/siege-notes:ref:refs/heads/main`.

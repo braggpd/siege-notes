@@ -1,0 +1,234 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Private S3 bucket and CloudFront site for Siege Notes, plus a GitHub
+  Actions role that can publish only the main branch of braggpd/siege-notes.
+
+# Friendly names for the one question the console asks.
+Metadata:
+  AWS::CloudFormation::Interface:
+    ParameterGroups:
+      - Label:
+          default: GitHub login provider
+        Parameters:
+          - ExistingGitHubOidcProviderArn
+    ParameterLabels:
+      ExistingGitHubOidcProviderArn:
+        default: Existing GitHub OIDC provider ARN
+
+Parameters:
+  # An AWS account can only have one IAM provider for this GitHub URL.
+  # Leave the box empty the first time. If IAM already lists
+  # token.actions.githubusercontent.com, paste that provider's ARN instead.
+  ExistingGitHubOidcProviderArn:
+    Type: String
+    Default: ""
+    AllowedPattern: '^$|^arn:aws:iam::[0-9]{12}:oidc-provider/token\.actions\.githubusercontent\.com$'
+    ConstraintDescription: >
+      Leave this empty, or paste an ARN that ends in
+      oidc-provider/token.actions.githubusercontent.com.
+    Description: >
+      Leave blank to create the GitHub OIDC provider. If this account
+      already has one, paste its ARN from IAM, Identity providers.
+
+Conditions:
+  CreateGitHubOidcProvider: !Equals [!Ref ExistingGitHubOidcProviderArn, ""]
+
+Resources:
+  GitHubOidcProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: CreateGitHubOidcProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList:
+        - sts.amazonaws.com
+      # CloudFormation still requires a thumbprint. For GitHub, AWS ignores
+      # the list and uses its own trusted certificates (since July 2023).
+      # Both values are the intermediates GitHub published.
+      ThumbprintList:
+        - 6938fd4d98bab03faadb97b34396831e3780aea1
+        - 1c58a3a8518e8759bf075b76b750d4f2df264fcd
+      Tags:
+        - Key: Project
+          Value: siege-notes
+
+  # The bucket stays private. Visitors never talk to S3 directly.
+  # Deleting the stack keeps the bucket so a full bucket does not make
+  # the delete fail. Empty it in the S3 console if you want it gone.
+  SiteBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub siege-notes-${AWS::AccountId}-${AWS::Region}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      Tags:
+        - Key: Project
+          Value: siege-notes
+
+  SiteOriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub siege-notes-${AWS::AccountId}
+        Description: Read Siege Notes from the private bucket
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  # Honors the Cache-Control set by the deploy workflow:
+  # hashed files stay cached, index.html does not.
+  SiteCachePolicy:
+    Type: AWS::CloudFront::CachePolicy
+    Properties:
+      CachePolicyConfig:
+        Name: !Sub siege-notes-${AWS::AccountId}
+        Comment: Use Cache-Control from S3. Minimum TTL is 0 so index.html can be no-cache.
+        DefaultTTL: 86400
+        MaxTTL: 31536000
+        MinTTL: 0
+        ParametersInCacheKeyAndForwardedToOrigin:
+          EnableAcceptEncodingGzip: true
+          EnableAcceptEncodingBrotli: true
+          CookiesConfig:
+            CookieBehavior: none
+          HeadersConfig:
+            HeaderBehavior: none
+          QueryStringsConfig:
+            QueryStringBehavior: none
+
+  SiteDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: Siege Notes fan site
+        DefaultRootObject: index.html
+        HttpVersion: http2
+        IPV6Enabled: true
+        # Cheaper CloudFront edge set (North America and Europe).
+        PriceClass: PriceClass_100
+        Origins:
+          - Id: site-bucket
+            DomainName: !GetAtt SiteBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt SiteOriginAccessControl.Id
+            # Required by the resource schema even when access is via OAC.
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+        DefaultCacheBehavior:
+          TargetOriginId: site-bucket
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods:
+            - GET
+            - HEAD
+            - OPTIONS
+          CachedMethods:
+            - GET
+            - HEAD
+          Compress: true
+          CachePolicyId: !Ref SiteCachePolicy
+        # React Router handles /factions and the other paths. S3 has no
+        # such file, so it answers 403. Serve index.html instead.
+        CustomErrorResponses:
+          - ErrorCode: 403
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+            ErrorCachingMinTTL: 0
+          - ErrorCode: 404
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+            ErrorCachingMinTTL: 0
+        ViewerCertificate:
+          CloudFrontDefaultCertificate: true
+      Tags:
+        - Key: Project
+          Value: siege-notes
+
+  SiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref SiteBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowCloudFrontRead
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub ${SiteBucket.Arn}/*
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub arn:aws:cloudfront::${AWS::AccountId}:distribution/${SiteDistribution}
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: siege-notes-github-main-deploy
+      Description: Lets GitHub Actions on main upload the Siege Notes site.
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If
+                - CreateGitHubOidcProvider
+                - !Ref GitHubOidcProvider
+                - !Ref ExistingGitHubOidcProviderArn
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                "token.actions.githubusercontent.com:aud": sts.amazonaws.com
+                # Only a workflow on this repo's main branch can assume the role.
+                "token.actions.githubusercontent.com:sub": repo:braggpd/siege-notes:ref:refs/heads/main
+      Policies:
+        - PolicyName: siege-notes-sync-and-invalidate
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: ListSiteBucket
+                Effect: Allow
+                Action:
+                  - s3:ListBucket
+                  - s3:ListBucketMultipartUploads
+                Resource: !GetAtt SiteBucket.Arn
+              - Sid: SyncSiteObjects
+                Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:PutObject
+                  - s3:DeleteObject
+                  - s3:AbortMultipartUpload
+                  - s3:ListMultipartUploadParts
+                Resource: !Sub ${SiteBucket.Arn}/*
+              - Sid: InvalidateDistribution
+                Effect: Allow
+                Action: cloudfront:CreateInvalidation
+                Resource: !Sub arn:aws:cloudfront::${AWS::AccountId}:distribution/${SiteDistribution}
+      Tags:
+        - Key: Project
+          Value: siege-notes
+
+Outputs:
+  RoleArn:
+    Description: Paste into the GitHub secret AWS_ROLE_ARN.
+    Value: !GetAtt DeployRole.Arn
+  BucketName:
+    Description: Paste into the GitHub secret S3_BUCKET.
+    Value: !Ref SiteBucket
+  DistributionId:
+    Description: Paste into the GitHub secret CLOUDFRONT_DISTRIBUTION_ID.
+    Value: !Ref SiteDistribution
+  SiteUrl:
+    Description: Public URL after the first successful deploy from main.
+    Value: !Sub https://${SiteDistribution.DomainName}
