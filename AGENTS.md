@@ -1,6 +1,14 @@
 # Siege Notes
 
-Fan-made static site for the Path of Exile 2 league start. Patrick reviews the words. Agents edit code and content files. Keep this file and `CLAUDE.md` in sync. The short form used by Cursor is `.cursor/rules/project.mdc`.
+Fan-made static site for the Path of Exile 2 league start. Patrick reviews the words. Agents edit code and content files.
+
+Read [docs/CONTEXT.md](docs/CONTEXT.md) first. It is the source of truth for what the site is, how it is hosted, what has already shipped, and what is still open. This file is the rule set for editing. `CLAUDE.md` points here. `.cursor/rules/project.mdc` is the short form Cursor always loads.
+
+## Every pull request
+
+Update `docs/CONTEXT.md` in the same pull request: the decision log, the open backlog, and the Last updated line, including this pull request's number. When a convention in this file changes, update `CLAUDE.md` and `.cursor/rules/project.mdc` too.
+
+A check fails when the pull request changes any file outside `docs/` and does not change `docs/CONTEXT.md`. Docs-only pull requests are not failed by that check. For a trivial change, add the label `no-context-update`.
 
 ## What this is
 
@@ -11,7 +19,7 @@ A notebook to keep open on a second screen: factions, castles, reforging, comman
 - React 18, TypeScript, Vite 6, Tailwind 3, React Router 6, in `web/`
 - Vitest for unit tests
 - Content files in `content/`, imported at build time. No CMS and no server.
-- Hosting: private S3 bucket plus CloudFront. See `docs/DEPLOY.md`.
+- Hosting: private S3 bucket plus CloudFront at https://siege-notes.rootandbranches.net. See `docs/CONTEXT.md` and `docs/DEPLOY.md`.
 - `npm run build` is `tsc && vite build`. TypeScript has to compile before a merge.
 
 Run commands from `web/`:
@@ -73,4 +81,6 @@ Streamer rows live in `content/streamers.json`. A missing YouTube, Twitch, poe.n
 
 ## Deploy
 
-Pushing `web/**` or `content/**` to `main` runs `.github/workflows/deploy.yml`. Pull requests run the test and build only. If `AWS_ROLE_ARN` is not set, the AWS upload steps are skipped and the workflow stays green. The IAM role trusts only the immutable subject `repo:braggpd@13009202/siege-notes@1484127612:ref:refs/heads/main`.
+The live site is https://siege-notes.rootandbranches.net. Pushing `web/**` or `content/**` to `main` runs `.github/workflows/deploy.yml`. Pull requests run the test and build only, and only for those paths. A change to `infra/` or `docs/` does not update the stack. Update the CloudFormation stack by hand in the personal AWS account (`us-east-1`). Never use a work account.
+
+The IAM role trusts only the immutable subject `repo:braggpd@13009202/siege-notes@1484127612:ref:refs/heads/main`. The numbers are the GitHub owner id and the repository id. The name-only subject does not match. Do not replace the exact match with a wildcard.

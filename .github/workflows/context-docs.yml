@@ -1,0 +1,29 @@
+# Fails a pull request that changes files outside docs/ and does not
+# update docs/CONTEXT.md. Docs-only pull requests pass.
+# Add the label no-context-update to skip this for a trivial change.
+
+name: Context docs
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  context:
+    name: CONTEXT.md updated when needed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Check docs/CONTEXT.md
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch origin "$BASE_REF"
+          python3 scripts/check-context-docs.py

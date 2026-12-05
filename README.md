@@ -1,8 +1,12 @@
 # Siege Notes
 
+Live site: https://siege-notes.rootandbranches.net
+
 An unofficial, fan-made league-start companion for **Path of Exile 2 1.0** (the Conquerors launch): factions, a castle tracker, reforging, commanders and sieges, all clearly labeled as **official**, **observed** (player reports) or **TBD**.
 
-See [docs/SPEC.md](docs/SPEC.md) for the product spec, [docs/ISSUES.md](docs/ISSUES.md) for the build plan, [docs/DEPLOY.md](docs/DEPLOY.md) for putting the site on AWS, and [docs/IMAGES.md](docs/IMAGES.md) for the picture rules.
+If you are picking this project up, read [docs/CONTEXT.md](docs/CONTEXT.md) first. It is the source of truth for how the site is built, hosted, and changed.
+
+See [docs/SPEC.md](docs/SPEC.md) for the product spec, [docs/ISSUES.md](docs/ISSUES.md) for the build plan, [docs/DEPLOY.md](docs/DEPLOY.md) for the AWS steps, and [docs/IMAGES.md](docs/IMAGES.md) for the picture rules.
 
 ## Run it locally
 
@@ -28,7 +32,7 @@ Game text lives in `content/`, not in the React pages. Change a file, then refre
 
 ## Deploy
 
-Merging to `main` runs the GitHub Actions workflow. It builds the site, and uploads to S3 only after three repository secrets exist. Until then the upload is skipped and the workflow stays green. The click-by-click setup is in [docs/DEPLOY.md](docs/DEPLOY.md).
+The live site is https://siege-notes.rootandbranches.net. Merging `web/` or `content/` changes to `main` builds the site and publishes it. A change to `infra/` or `docs/` does not update AWS by itself. The click-by-click steps are in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ---
 
