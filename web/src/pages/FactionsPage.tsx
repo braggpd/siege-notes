@@ -1,7 +1,9 @@
 import FactList from '../components/FactList'
+import OfficialImage from '../components/OfficialImage'
 import PageHeader from '../components/PageHeader'
 import StatusBadge from '../components/StatusBadge'
 import { content } from '../content/loadContent'
+import { officialImageById } from '../images'
 
 export default function FactionsPage() {
   // The one-line official summary sits above the columns. The longer
@@ -12,6 +14,8 @@ export default function FactionsPage() {
 
   return (
     <div>
+      <OfficialImage image={officialImageById('factions-hall')} />
+      <div className="mt-6">
       <PageHeader
         title="Factions"
         intro="Official pages say there are three factions and stop there. The columns below are placeholders until names are published."
@@ -32,6 +36,7 @@ export default function FactionsPage() {
       </div>
       <div className="mt-6 max-w-3xl">
         <FactList facts={rest} />
+      </div>
       </div>
     </div>
   )

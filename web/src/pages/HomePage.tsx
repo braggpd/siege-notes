@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import FactList from '../components/FactList'
+import OfficialImage from '../components/OfficialImage'
 import { content } from '../content/loadContent'
+import { officialImageById } from '../images'
 import { formatDate } from '../site'
 
 const areas = [
@@ -36,8 +38,9 @@ export default function HomePage() {
 
   return (
     <div className="space-y-8">
+      <OfficialImage image={officialImageById('home-gate')} frame="16 / 7" />
       <header className="max-w-3xl">
-        <p className="text-sm uppercase tracking-wide text-brass-300">Fan notebook</p>
+        <p className="text-sm uppercase tracking-wide text-brass-300">Unofficial fan notebook</p>
         <h1 className="mt-1 font-display text-4xl text-paper-50 sm:text-5xl">Siege Notes</h1>
         <p className="mt-3 text-lg text-paper-300">
           A second-screen companion for the Path of Exile 2 league start. Keep it open beside the

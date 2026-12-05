@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import FactList from '../components/FactList'
+import OfficialImage from '../components/OfficialImage'
 import PageHeader from '../components/PageHeader'
 import { content, factsByIds } from '../content/loadContent'
+import { officialImageById } from '../images'
 
 export default function SiegesPage() {
   const counts = factsByIds(content.castleClaims, [
@@ -11,7 +13,9 @@ export default function SiegesPage() {
   ])
 
   return (
-    <div className="max-w-3xl">
+    <div>
+      <OfficialImage image={officialImageById('sieges-army')} />
+      <div className="mt-6 max-w-3xl">
       <PageHeader
         title="Sieges"
         intro="Campaign battles, the endgame story, and the faction war. Counts that disagree are shown as separate notes."
@@ -30,6 +34,7 @@ export default function SiegesPage() {
         </Link>{' '}
         page.
       </p>
+      </div>
     </div>
   )
 }

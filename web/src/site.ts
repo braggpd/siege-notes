@@ -3,6 +3,10 @@
 export const DISCLAIMER =
   "This product isn't affiliated with or endorsed by Grinding Gear Games in any way."
 
+// Shown with the sentence above once the site hotlinks official art.
+export const IMAGE_DISCLAIMER =
+  'Siege Notes is an unofficial fan site, not affiliated with or endorsed by Grinding Gear Games. Path of Exile and related images are the property of Grinding Gear Games.'
+
 export interface PageLink {
   id: string
   label: string

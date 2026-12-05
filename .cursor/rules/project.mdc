@@ -20,6 +20,6 @@ Static React site in `web/`. Game notes live in `content/` and are imported at b
 
 - Touch the game client or game files, scrape, or add official API OAuth.
 - Invent game facts, drop rates, or names.
-- Use Grinding Gear Games logos, official art, or official-looking branding.
+- Use Path of Exile or Grinding Gear Games logos, or make the site look official. Do not copy game images into the repo. Hotlink only, per `docs/IMAGES.md`.
 - Commit secrets, `.env` files, or AWS access keys.
 - Copy the Go API or Docker setup from mab-favorite-things.
