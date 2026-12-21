@@ -26,3 +26,8 @@ url: https://www.pathofexile.com/forum/view-thread/4013917
 August 25 announcement
 url: https://www.pathofexile.com/forum/view-thread/3999366
 :::
+
+:::official id=patch-1-0-0
+Content Update 1.0.0 — Path of Exile 2: Full Release patch notes
+url: https://www.pathofexile.com/forum/view-thread/4023062
+:::

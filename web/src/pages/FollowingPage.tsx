@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState, type FormEvent } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import OutboundLink from '../components/OutboundLink'
 import PageHeader from '../components/PageHeader'
 import { content } from '../content/loadContent'
@@ -7,12 +7,19 @@ import {
   addCustom,
   followsAsJson,
   importFollowsJson,
+  replaceFollows,
   resetFollows,
   unfollow,
   useFollowList,
 } from '../follow/browser'
+import {
+  buildFollowShareUrl,
+  decodeFollowShareToken,
+  extractShareTokenFromHash,
+  mergeFollowLists,
+} from '../follow/share'
 import { customUrlProblems } from '../follow/storage'
-import type { CustomFollow } from '../follow/types'
+import type { CustomFollow, FollowList } from '../follow/types'
 
 const blank = {
   type: 'streamer' as CustomFollow['type'],
@@ -27,9 +34,66 @@ const blank = {
 
 export default function FollowingPage() {
   const follows = useFollowList()
+  const location = useLocation()
+  const navigate = useNavigate()
   const [form, setForm] = useState(blank)
   const [error, setError] = useState('')
   const [importNote, setImportNote] = useState('')
+  const [shareUrl, setShareUrl] = useState('')
+  const [pendingShared, setPendingShared] = useState<FollowList | null>(null)
+  const [sharedError, setSharedError] = useState('')
+
+  useEffect(() => {
+    const token = extractShareTokenFromHash(location.hash)
+    if (!token) return
+    try {
+      const parsed = decodeFollowShareToken(token)
+      setPendingShared(parsed)
+      setSharedError('')
+    } catch (err) {
+      setPendingShared(null)
+      setSharedError(err instanceof Error ? err.message : 'Could not read that share link.')
+    }
+  }, [location.hash])
+
+  function clearShareHash() {
+    setPendingShared(null)
+    setSharedError('')
+    if (location.hash) {
+      navigate(location.pathname, { replace: true })
+    }
+  }
+
+  function applyShared(mode: 'merge' | 'replace') {
+    if (!pendingShared) return
+    if (mode === 'merge') {
+      replaceFollows(mergeFollowLists(follows, pendingShared))
+      setImportNote(`Merged ${pendingShared.entries.length} shared entry(ies).`)
+    } else {
+      replaceFollows(pendingShared)
+      setImportNote(`Replaced with ${pendingShared.entries.length} shared entry(ies).`)
+    }
+    clearShareHash()
+  }
+
+  async function copyShareLink() {
+    if (follows.entries.length === 0) {
+      setImportNote('Add at least one follow before creating a share link.')
+      return
+    }
+    try {
+      const url = buildFollowShareUrl(follows, window.location.origin, '/following')
+      setShareUrl(url)
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url)
+        setImportNote('Share link copied to clipboard. The list lives in the URL fragment only.')
+      } else {
+        setImportNote('Share link generated below. Copy it from the box.')
+      }
+    } catch (err) {
+      setImportNote(err instanceof Error ? err.message : 'Could not build share link.')
+    }
+  }
 
   function onSubmit(event: FormEvent) {
     event.preventDefault()
@@ -82,6 +146,44 @@ export default function FollowingPage() {
           Back to the streamer index
         </Link>
       </p>
+      {sharedError ? (
+        <div className="rounded-lg border border-amber-700/70 bg-ink-900 p-4 text-sm text-amber-100">
+          <p>{sharedError}</p>
+          <button type="button" className="mt-2 text-brass-300 underline" onClick={clearShareHash}>
+            Dismiss
+          </button>
+        </div>
+      ) : null}
+      {pendingShared ? (
+        <div className="rounded-lg border border-brass-500/70 bg-ink-900 p-4 text-sm">
+          <p className="font-medium text-paper-50">
+            Shared follow list ({pendingShared.entries.length}{' '}
+            {pendingShared.entries.length === 1 ? 'entry' : 'entries'})
+          </p>
+          <p className="mt-1 text-paper-300">
+            This link carries a follow list in its URL fragment. Nothing is sent to a server.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <button
+              type="button"
+              className="rounded border border-brass-500 px-3 py-1 text-brass-300 hover:bg-brass-500/15"
+              onClick={() => applyShared('merge')}
+            >
+              Merge into this browser
+            </button>
+            <button
+              type="button"
+              className="rounded border border-ink-800 px-3 py-1 text-paper-300 hover:border-brass-500"
+              onClick={() => applyShared('replace')}
+            >
+              Replace my list
+            </button>
+            <button type="button" className="text-paper-300 underline" onClick={clearShareHash}>
+              Dismiss
+            </button>
+          </div>
+        </div>
+      ) : null}
       {follows.entries.length === 0 ? (
         <p className="text-paper-300">You are not following anyone in this browser yet.</p>
       ) : (
@@ -155,10 +257,13 @@ export default function FollowingPage() {
       </form>
 
       <div className="flex flex-wrap gap-3 text-sm">
+        <button type="button" className="text-brass-300 underline" onClick={copyShareLink}>
+          Copy share link
+        </button>
         <button type="button" className="text-brass-300 underline" onClick={download}>
           Export JSON
         </button>
-        <label className="text-brass-300 underline">
+        <label className="cursor-pointer text-brass-300 underline">
           Import JSON
           <input
             type="file"
@@ -171,6 +276,17 @@ export default function FollowingPage() {
           Clear this browser
         </button>
       </div>
+      {shareUrl ? (
+        <label className="block text-xs text-paper-300">
+          Shareable link (encoded in the URL fragment only — never uploaded)
+          <input
+            readOnly
+            value={shareUrl}
+            onFocus={(event) => event.currentTarget.select()}
+            className="mt-1 w-full rounded border border-ink-800 bg-ink-950 p-2 font-mono text-xs text-paper-100"
+          />
+        </label>
+      ) : null}
       {importNote ? <p className="text-sm text-paper-300">{importNote}</p> : null}
     </div>
   )

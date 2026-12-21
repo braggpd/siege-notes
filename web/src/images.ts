@@ -1,5 +1,5 @@
 // Official art is hotlinked. Do not download these files into the repo.
-// Each URL was checked on 2026-12-05: HTTP 200 and content-type image/webp.
+// Each URL was re-checked on 2026-12-20: HTTP 200 and content-type image/webp.
 // They appear on https://pathofexile2.com/fullrelease. None of them is a logo.
 
 export interface OfficialImage {

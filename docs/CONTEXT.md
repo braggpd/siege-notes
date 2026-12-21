@@ -2,7 +2,7 @@
 
 This file is the source of truth for the state of the project. Read it before changing code, content, or infra. Product intent still lives in [SPEC.md](SPEC.md). Some hosting lines in that spec are older than this file: the live site is S3 and CloudFront, not GitHub Pages.
 
-Last updated: 2026-12-05, pull request #7.
+Last updated: 2026-12-20, pull request #8.
 
 ## What this is
 
@@ -25,16 +25,20 @@ The site is a static React app. There is no backend, no login, and no database.
 | Path | What it is |
 | --- | --- |
 | `content/` | Factions, castles, reforging, commanders, sieges, sources, changelog, streamers |
-| `web/src/pages/` | Routes: `/`, `/factions`, `/castles`, `/reforging`, `/commanders`, `/sieges`, `/streamers`, `/following`, `/sources`, `/changelog` |
-| `web/src/follow/` | The in-browser follow list (`localStorage` key `siege-notes.follows.v1`) |
-| `web/src/images.ts` | The hotlinked pictures |
+| `web/src/pages/` | Routes: `/`, `/factions`, `/castles`, `/reforging`, `/commanders`, `/sieges`, `/streamers`, `/following`, `/economy`, `/sources`, `/changelog` |
+| `web/src/castles/` | The in-browser castle checklist (`localStorage` key `siege-notes.castles.v1`) |
+| `web/src/follow/` | The in-browser follow list (`localStorage` key `siege-notes.follows.v1`) and `#list=...` URL-fragment sharing |
+| `web/src/economy/` | Economy Pulse snapshot parser/types reading `/data/economy/latest.json` only |
+| `web/src/images.ts` | The hotlinked pictures (re-verified 2026-12-20) |
 | `web/src/site.ts` | The two footer sentences. Do not reword them. |
 | `infra/cloudformation.yml` | The AWS stack |
 | `docs/DEPLOY.md` | Click-by-click AWS steps |
 | `docs/IMAGES.md` | Picture rules |
 | `docs/SPEC.md` | Product spec |
 | `docs/ISSUES.md` | Original build plan, plus later ideas |
-| `.github/workflows/deploy.yml` | Test, build, and publish |
+| `scripts/fetch_economy_snapshot.py` | Fetches compact PoE2 economy snapshot from poe.ninja's allowed economy endpoints |
+| `.github/workflows/deploy.yml` | Test, build, and publish (preserves `data/economy/*` in S3) |
+| `.github/workflows/economy-snapshot.yml` | Scheduled/manual poe.ninja economy snapshot publisher (gated by `ENABLE_ECONOMY_SYNC=true`) |
 | `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/project.mdc` | Rules for agents |
 
 ## Content model
@@ -106,15 +110,16 @@ Three repository secrets, and no others:
 - **2026-12-05, PR #5.** Added `/streamers` and `/following`. The index is `content/streamers.json`. Follows stay in this browser only. poe.ninja and Solved Exile links on the seed list are empty.
 - **2026-12-05, PR #6.** Added an optional custom domain to the stack. Patrick updated the stack. The site is served at https://siege-notes.rootandbranches.net.
 - **2026-12-05, PR #7.** Wrote this file, pointed agents at it, and added a pull-request check so later changes keep it current.
+- **2026-12-20, PR #8.** Built the `localStorage`-only personal Castle Tracker on `/castles` (`web/src/castles/`), added URL-fragment (`#list=...`) shareable follow links on `/following` (`web/src/follow/share.ts`), built the Economy Pulse page (`/economy`) plus `scripts/fetch_economy_snapshot.py` and `.github/workflows/economy-snapshot.yml` (gated by `ENABLE_ECONOMY_SYNC=true` until a courtesy note is sent to the poe.ninja maintainer; `deploy.yml` now excludes `data/economy/*` from `--delete`), re-verified all four hotlinked GGG images (HTTP 200 `image/webp`), added Jorgen's verified Twitch channel (`jorgen_gaming`), and added the official 1.0.0 patch notes link to `content/sources.md` and `content/changelog.md`.
 
 ## Open backlog
 
-- [Issue #1](https://github.com/braggpd/siege-notes/issues/1): a poe.ninja economy pulse, after December 11, 2026. Economy API only. Courtesy note to the poe.ninja maintainer before it ships. Not started.
-- After December 11, fill poe.ninja character links and Solved Exile links on the streamer index. Only URLs that have been opened and confirmed. The league is not live yet, so those fields stay `null`.
-- Twitch for **Jorgen** and **SORO** is still TBD (`twitch` is `null` in `content/streamers.json`). Do not guess a channel.
-- Castle tracker. `/castles` shows the official counts and the 100 placeholder rows. The personal checklist (ticks and notes in `localStorage` only) is not built. See the castle item in [ISSUES.md](ISSUES.md).
-- Picture URLs can expire. The four files were checked on 2026-12-05 (HTTP 200, `image/webp`). If a hotlink fails, the page shows a dark fallback. Re-check `web/src/images.ts` before replacing a URL.
-- Later, from [ISSUES.md](ISSUES.md): a shareable follow list, and Twitch live status. Live status needs the Twitch API and a backend. This static site does not call it.
+- [Issue #1](https://github.com/braggpd/siege-notes/issues/1): Economy Pulse UI and snapshot pipeline are built in PR #8, with scheduled sync paused until Patrick sends a courtesy note to the poe.ninja maintainer and sets repository variable `ENABLE_ECONOMY_SYNC=true` (or runs `Economy snapshot` manually via `workflow_dispatch`).
+- Fill verified `poe.ninja` character links and Solved Exile links on `content/streamers.json` once individual public URLs are opened and confirmed (remaining entries stay `null`).
+- Twitch for **SORO** is still TBD (`twitch` is `null` in `content/streamers.json`). Jorgen's Twitch (`jorgen_gaming`) was verified on 2026-12-20.
+- Update placeholder faction names (`Faction A`/`B`/`C`) and castle rows (`Unnamed castle 1`–`100`) only when directly verified from official Grinding Gear Games pages or dated `observed` notes from Patrick.
+- Picture URLs can expire. All four files in `web/src/images.ts` were re-checked on 2026-12-20 (HTTP 200, `image/webp`).
+- Later, from [ISSUES.md](ISSUES.md): Twitch live status (needs the Twitch API and a backend; out of scope for this static site).
 
 ## How to work on this repo
 
