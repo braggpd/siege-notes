@@ -1,5 +1,5 @@
 {
-  "verifiedOn": "2026-12-05",
+  "verifiedOn": "2026-12-20",
   "streamers": [
     {
       "id": "zizaran",
@@ -95,13 +95,13 @@
       "id": "jorgen",
       "name": "Jorgen",
       "status": "observed",
-      "observedOn": "2026-12-05",
-      "lastVerified": "2026-12-05",
-      "notes": "The YouTube channel includes Path of Exile videos. A matching Twitch login was not confirmed.",
+      "observedOn": "2026-12-20",
+      "lastVerified": "2026-12-20",
+      "notes": "The YouTube channel includes Path of Exile videos, and Twitch login jorgen_gaming describes playing Path of Exile since Beta.",
       "playstyleStatus": "tbd",
       "playstyle": "Not recorded yet.",
       "youtube": "https://www.youtube.com/@JorgenPOE",
-      "twitch": null,
+      "twitch": "https://www.twitch.tv/jorgen_gaming",
       "poeNinja": null,
       "solvedExile": null,
       "character": { "account": null, "name": null, "league": null }

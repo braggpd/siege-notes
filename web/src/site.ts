@@ -23,6 +23,7 @@ export const PAGES: PageLink[] = [
   { id: 'sieges', label: 'Sieges', path: '/sieges' },
   { id: 'streamers', label: 'Streamers', path: '/streamers' },
   { id: 'following', label: 'Following', path: '/following' },
+  { id: 'economy', label: 'Economy', path: '/economy' },
   { id: 'sources', label: 'Sources', path: '/sources' },
   { id: 'changelog', label: 'Changelog', path: '/changelog' },
 ]

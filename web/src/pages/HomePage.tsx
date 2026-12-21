@@ -14,7 +14,7 @@ const areas = [
   {
     title: 'Castles',
     to: '/castles',
-    text: 'Both official castle counts, side by side, plus placeholder rows for a later checklist.',
+    text: 'Both official castle counts side by side, plus your in-browser castle checklist.',
   },
   {
     title: 'Reforging',
@@ -30,8 +30,13 @@ const areas = [
   {
     title: 'Streamers',
     to: '/streamers',
-    text: 'Checked channels, plus a follow list saved in this browser.',
+    text: 'Checked channels, plus a browser follow list with JSON and share-link export.',
     also: { label: 'Following', to: '/following' },
+  },
+  {
+    title: 'Economy Pulse',
+    to: '/economy',
+    text: 'Cached league currency rates and top movers, attributed to poe.ninja.',
   },
 ]
 

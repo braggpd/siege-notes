@@ -66,7 +66,7 @@ describe('seeded content', () => {
     expect(gameNotes).toEqual([])
     const channelNotes = content.entries.filter((item) => item.id.startsWith('streamer-') && item.status === 'observed')
     expect(channelNotes.length).toBeGreaterThan(0)
-    expect(channelNotes.every((item) => item.observedOn === '2026-12-05')).toBe(true)
+    expect(channelNotes.every((item) => /^\d{4}-\d{2}-\d{2}$/.test(item.observedOn ?? ''))).toBe(true)
   })
 
   it('keeps three unnamed factions', () => {
@@ -111,11 +111,12 @@ describe('seeded content', () => {
     expect(text).toContain('23 campaign battles')
   })
 
-  it('lists the four official source pages', () => {
+  it('lists the official source pages', () => {
     expect(Object.keys(content.sourcesById).sort()).toEqual([
       'aug-25',
       'exilecon',
       'full-release',
+      'patch-1-0-0',
       'press-release',
     ])
     for (const source of content.sources) {

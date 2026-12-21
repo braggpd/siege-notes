@@ -1,0 +1,91 @@
+# Fetches compact PoE2 economy snapshots from poe.ninja's allowed economy API
+# and publishes them to S3 under data/economy/ so visitor browsers never hit poe.ninja.
+#
+# Per issue #1, scheduled runs stay paused until repository variable
+# ENABLE_ECONOMY_SYNC is set to 'true' (after sending a courtesy note to the
+# poe.ninja maintainer). Manual workflow_dispatch runs always work for testing.
+
+name: Economy snapshot
+
+on:
+  schedule:
+    - cron: '15 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      league:
+        description: 'Optional PoE2 league override (blank = current challenge league)'
+        required: false
+        default: ''
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+
+jobs:
+  snapshot:
+    name: Fetch and publish economy snapshot
+    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_ECONOMY_SYNC == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: See if AWS is configured
+        id: aws
+        env:
+          AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
+        run: |
+          if [ -n "$AWS_ROLE_ARN" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "AWS_ROLE_ARN is not set; skipping S3 upload."
+          fi
+
+      - name: Configure AWS credentials
+        if: steps.aws.outputs.ready == 'true'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Download previous snapshot and ETag cache
+        if: steps.aws.outputs.ready == 'true'
+        run: |
+          mkdir -p /tmp/economy/history
+          aws s3 cp "s3://${{ secrets.S3_BUCKET }}/data/economy/latest.json" /tmp/economy/prev-latest.json || true
+          aws s3 cp "s3://${{ secrets.S3_BUCKET }}/data/economy/etags.json" /tmp/economy/etags.json || true
+
+      - name: Fetch poe.ninja PoE2 economy snapshot
+        env:
+          LEAGUE_INPUT: ${{ inputs.league }}
+        run: |
+          mkdir -p /tmp/economy/history
+          ARGS="--output /tmp/economy/latest.json --previous /tmp/economy/prev-latest.json --etag-file /tmp/economy/etags.json --history-dir /tmp/economy/history"
+          if [ -n "$LEAGUE_INPUT" ]; then
+            python3 scripts/fetch_economy_snapshot.py $ARGS --league "$LEAGUE_INPUT"
+          else
+            python3 scripts/fetch_economy_snapshot.py $ARGS
+          fi
+
+      - name: Upload snapshot to S3
+        if: steps.aws.outputs.ready == 'true'
+        run: |
+          aws s3 cp /tmp/economy/latest.json "s3://${{ secrets.S3_BUCKET }}/data/economy/latest.json" \
+            --content-type "application/json" \
+            --cache-control "public,max-age=300"
+          aws s3 cp /tmp/economy/etags.json "s3://${{ secrets.S3_BUCKET }}/data/economy/etags.json" \
+            --content-type "application/json" \
+            --cache-control "no-store"
+          aws s3 sync /tmp/economy/history "s3://${{ secrets.S3_BUCKET }}/data/economy/history" \
+            --content-type "application/json" \
+            --cache-control "public,max-age=86400"
+
+      - name: Invalidate latest economy snapshot on CloudFront
+        if: steps.aws.outputs.ready == 'true'
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}" \
+            --paths "/data/economy/latest.json"

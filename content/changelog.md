@@ -7,6 +7,20 @@
 
 # Changelog
 
+## 2026-12-20
+
+Built the personal castle checklist on /castles (saved in this browser only, with status filters, local notes, custom rows for "over 100", and reset).
+
+Added shareable URL-fragment follow links on /following (merge or replace without uploading anything to a server).
+
+Added the Economy Pulse page (/economy) and snapshot workflow backed by poe.ninja's PoE2 economy endpoints (read from our own cached snapshot only; scheduled sync stays paused until a courtesy note is sent to the poe.ninja maintainer).
+
+Re-verified all four hotlinked Grinding Gear Games images (HTTP 200 image/webp) and added Jorgen's verified Twitch channel (`jorgen_gaming`).
+
+## 2026-12-11
+
+Official Path of Exile 2 Content Update 1.0.0 (Conquerors of Wraeclast) patch notes were published by Grinding Gear Games: https://www.pathofexile.com/forum/view-thread/4023062
+
 ## 2026-12-05
 
 Added a streamer index and a follow list that stays in this browser. poe.ninja and Solved Exile links stay empty until a public URL is checked.
